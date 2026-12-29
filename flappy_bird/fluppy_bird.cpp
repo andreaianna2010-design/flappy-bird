@@ -6,10 +6,11 @@
 void DisegnaTuboBasso(int x, int y);
 void run() {
 	int const Larghezza = 15;
-	int xPallina = 10;
-	int yPallina = 140;
+	int xPallina = 1;
+	double yPallina = 140;
+	double Yvelocita = 0;
 	int RaggioPallina = 5;
-
+	bool perso = false;
 	Image uccellino = LoadImage("uccellino.png");
 
 	while (true)
@@ -26,8 +27,35 @@ void run() {
 	 DisegnaTuboBasso(250, 70);
 
 	 DrawImage(xPallina, yPallina, uccellino);
-		Wait(5000);
+		Wait(30);
 
+		char key = LastKey();
+		if (perso) {
+			if (key == ' ') {
+				xPallina = 1;
+				yPallina = 100;
+				Yvelocita = 0;
+				perso = false;
+			}
+			Wait(30);
+			continue;   
+		}
+		if (key == ' ') {
+			Yvelocita = -4.0;
+		}
+		Yvelocita += 0.3;
+		yPallina += Yvelocita;
+		xPallina += 2;
+
+
+			if (xPallina > 280) {
+				
+				xPallina = 1;
+				yPallina = 100;
+				Yvelocita = 0;
+		}
+			
+			
 		Clear(Cyan);
 	}
 
